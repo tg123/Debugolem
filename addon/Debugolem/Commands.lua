@@ -239,8 +239,11 @@ local function prepare(cmd)
         conditions[cmd] = fn
     end
     if cmd.on and cmd.on ~= "click" then
-        local ok, registered = pcall(watcher.RegisterEvent, watcher, cmd.on)
-        if not ok or registered == false then return ("cannot wait for the event '%s'"):format(cmd.on) end
+        -- RegisterEvent also returns false if another command already waits for the event.
+        local ok, registered = pcall(function()
+            return watcher:RegisterEvent(cmd.on) or watcher:IsEventRegistered(cmd.on)
+        end)
+        if not ok or not registered then return ("cannot wait for the event '%s'"):format(cmd.on) end
     end
 end
 

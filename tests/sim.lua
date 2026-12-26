@@ -17,8 +17,12 @@ function Frame:GetObjectType() return self.kind end
 function Frame:GetDebugName() return self.name end
 function Frame:RegisterEvent(event)
     assert(event ~= "NO_SUCH_EVENT", "unknown event")
+    -- Like the client, returns false if the frame already has the event.
+    local added = not self.events[event]
     self.events[event] = true
+    return added
 end
+function Frame:IsEventRegistered(event) return self.events[event] == true end
 function Frame:UnregisterEvent(event) self.events[event] = nil end
 function Frame:SetScript(name, fn) self.scripts[name] = fn end
 function Frame:SetText(text) self.text = text end
