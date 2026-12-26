@@ -289,6 +289,20 @@ test("YOLO mode runs one script per click without showing it", function()
     equal(#report.waiting, 1, "waiting")
 end)
 
+test("YOLO mode opens no window for scripts that wait for a condition", function()
+    local report = withScripts([[ { id = "@-later", on = "BAG_UPDATE", when = "READY", eval = "1" } ]]):play(function()
+        SIM.afterLogin = function()
+            SlashCmdList.DEBUGOLEM("yolo on")
+            SIM.click()
+            assert(not DebugolemWindow, "no window")
+            assert(SIM.chat[#SIM.chat]:find("no click needed. It waits for: event BAG_UPDATE, condition READY", 1, true), SIM.chat[#SIM.chat])
+            READY = true
+            SIM.fire("BAG_UPDATE")
+        end
+    end)
+    equal(resultOf(report, "later").trigger, "BAG_UPDATE")
+end)
+
 test("errors are captured once per session", function()
     local game = Game.new()
     local report = game:play(function()
