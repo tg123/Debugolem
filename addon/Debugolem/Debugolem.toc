@@ -1,0 +1,15 @@
+## Interface: 120200, 120107, 120007, 16001, 50504, 40402, 38002, 38001, 30405, 20506, 11509
+## X-Curse-Project-ID: 1905320
+## Title: Debugolem
+## Notes: Lets an AI agent debug your addons: errors, logs, state and commands.
+## Author: Boshi Lian(farmer1992@gmail.com)
+## Version: @project-version@
+## IconTexture: Interface\Icons\INV_Misc_Gear_01
+## OptionalDeps: !BugGrabber, Debugolem_Inbox
+## SavedVariables: DebugolemReport, DebugolemDB
+
+Json.lua
+Core.lua
+Errors.lua
+Commands.lua
+UI.lua

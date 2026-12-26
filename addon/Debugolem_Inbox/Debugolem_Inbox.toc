@@ -1,0 +1,7 @@
+## Interface: 120200, 120107, 120007, 16001, 50504, 40402, 38002, 38001, 30405, 20506, 11509
+## Title: Debugolem Inbox
+## Notes: Commands from your AI agent to Debugolem.
+## Author: Boshi Lian(farmer1992@gmail.com)
+## Version: @project-version@
+
+Inbox.lua

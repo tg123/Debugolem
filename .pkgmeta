@@ -1,0 +1,9 @@
+package-as: Debugolem
+enable-nolib-creation: false
+move-folders:
+  Debugolem/addon/Debugolem: Debugolem
+  Debugolem/addon/Debugolem_Inbox: Debugolem_Inbox
+ignore:
+  - README.md
+  - tests
+  - .github
