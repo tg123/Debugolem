@@ -174,7 +174,7 @@ local function runNextUnseen()
         if cmd.on == "click" then
             local text = describeResult(ns.RunWaiting(cmd)):gsub("\n", " ")
             if #text > 300 then text = text:sub(1, 300) .. "..." end
-            return ns.Print(("ran '%s': %s"):format(cmd.id, (text:gsub("|", "||"))))
+            return ns.Print(("ran '%s': %s"):format(cmd.id, text))
         end
     end
 end
@@ -187,7 +187,7 @@ local function printWaiting()
         if cmd.on then what[#what + 1] = "event " .. cmd.on end
         if cmd.when then what[#what + 1] = "condition " .. cmd.when end
         ns.Print(("'%s' runs by itself, no click needed. It waits for: %s"):format(cmd.id,
-            (table.concat(what, ", "):gsub("|", "||"))))
+            table.concat(what, ", ")))
     end
 end
 
