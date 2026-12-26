@@ -27,8 +27,9 @@ function ns.Record(key, entry)
     ns.Push(ns.report[key], entry, LIMITS[key])
 end
 
+-- Doubles every "|", since messages can contain text from agents, such as ids.
 function ns.Print(text)
-    print("|cff66ccffDebugolem|r: " .. text)
+    print("|cff66ccffDebugolem|r: " .. text:gsub("|", "||"))
 end
 
 function ns.Refresh()

@@ -47,7 +47,7 @@ your click. Scripts without a condition always wait for your click, and you see 
 before you choose **Run now** or **Skip**. Scripts with a condition run by themselves.
 
 `/golem yolo on` skips the review: each left-click runs the next script at once and puts
-its result in chat. `/golem` lists the slash commands.
+its result in chat. For scripts that wait for a condition, it only says what they wait for. `/golem` lists the slash commands.
 
 ## Use it from your addon
 

@@ -289,6 +289,44 @@ test("YOLO mode runs one script per click without showing it", function()
     equal(#report.waiting, 1, "waiting")
 end)
 
+test("YOLO mode opens no window for scripts that wait for a condition", function()
+    local report = withScripts([[ { id = "@-later", on = "BAG_UPDATE", when = "READY", eval = "1" } ]]):play(function()
+        SIM.afterLogin = function()
+            SlashCmdList.DEBUGOLEM("yolo on")
+            SIM.click()
+            assert(not DebugolemWindow, "no window")
+            assert(SIM.chat[#SIM.chat]:find("no click needed. It waits for: event BAG_UPDATE, condition READY", 1, true), SIM.chat[#SIM.chat])
+            READY = true
+            SIM.fire("BAG_UPDATE")
+        end
+    end)
+    equal(resultOf(report, "later").trigger, "BAG_UPDATE")
+end)
+
+test("ids cannot put color codes into the chat", function()
+    local report = withScripts([[
+        { id = "@-|cff000000click", eval = "'|cff000000result'" },
+        { id = "@-|cff000000event", on = "BAG_UPDATE", eval = "1" },
+        { id = "@-|cff000000event", eval = "1" },
+    ]]):play(function()
+        SIM.afterLogin = function()
+            local function said(text)
+                local line = SIM.chat[#SIM.chat]
+                assert(line:find(text, 1, true), line)
+            end
+            said("-||cff000000event' is used twice")
+            SlashCmdList.DEBUGOLEM("yolo on")
+            SIM.click()
+            said("-||cff000000click': ok = [\"||cff000000result\"]")
+            SIM.click()
+            said("-||cff000000event' runs by itself")
+            SIM.fire("BAG_UPDATE")
+            said("-||cff000000event' (BAG_UPDATE)")
+        end
+    end)
+    has(report.warnings[1], "-|cff000000event' is used twice")
+end)
+
 test("errors are captured once per session", function()
     local game = Game.new()
     local report = game:play(function()

@@ -174,8 +174,20 @@ local function runNextUnseen()
         if cmd.on == "click" then
             local text = describeResult(ns.RunWaiting(cmd)):gsub("\n", " ")
             if #text > 300 then text = text:sub(1, 300) .. "..." end
-            return ns.Print(("ran '%s': %s"):format(cmd.id, (text:gsub("|", "||"))))
+            return ns.Print(("ran '%s': %s"):format(cmd.id, text))
         end
+    end
+end
+
+-- YOLO mode: no window for scripts that need no click. Running them now would
+-- be too early for what they test; the menu can still open them.
+local function printWaiting()
+    for _, cmd in ipairs(ns.waiting) do
+        local what = {}
+        if cmd.on then what[#what + 1] = "event " .. cmd.on end
+        if cmd.when then what[#what + 1] = "condition " .. cmd.when end
+        ns.Print(("'%s' runs by itself, no click needed. It waits for: %s"):format(cmd.id,
+            table.concat(what, ", ")))
     end
 end
 
@@ -333,6 +345,7 @@ local function leftClick()
     if ns.db.config.yolo and countClicks() > 0 then return runNextUnseen() end
     if window and window:IsShown() then return window:Hide() end
     local _, _, action = leftClickAction()
+    if ns.db.config.yolo and action == showNextToClick then return printWaiting() end
     action()
     -- An accidental click must not take the movement keys away.
     window.edit:ClearFocus()
