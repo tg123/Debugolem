@@ -214,6 +214,20 @@ test("a script waits for its event and condition, across reloads", function()
     equal(#game:play(echo).results, 0, "results after another reload")
 end)
 
+test("scripts that share an event wait for their own conditions", function()
+    local report = withScripts([[
+        { id = "@-first", on = "BAG_UPDATE", when = "... == 1", eval = "..." },
+        { id = "@-second", on = "BAG_UPDATE", when = "... == 2", eval = "..." },
+    ]]):play(function()
+        SIM.afterLogin = function()
+            SIM.fire("BAG_UPDATE", 1)
+            SIM.fire("BAG_UPDATE", 2)
+        end
+    end)
+    equal(resultOf(report, "first").value.returned[1], 1)
+    equal(resultOf(report, "second").value.returned[1], 2)
+end)
+
 test("a script waits for a condition without an event", function()
     local report = withScripts([[
         { id = "@-poll", when = "READY", eval = "READY" },
